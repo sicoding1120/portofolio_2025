@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useId } from 'react'
 
 export default function CircularText ({
   text = 'HIRE ME • HIRE ME • HIRE ME •',
@@ -10,7 +10,8 @@ export default function CircularText ({
   centerColor = '#f9a825',
   rotate = true
 }) {
-  const circlePathId = 'circlePath' + Math.random().toString(36).substring(2, 7)
+const id = useId()
+const circlePathId = `circlePath-${id}`
 
   return (
     <div

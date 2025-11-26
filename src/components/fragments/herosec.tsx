@@ -115,7 +115,7 @@ const HeroSection = () => {
             variants={fadeUp(2)}
             initial='hidden'
             animate='visible'
-            className='absolute md:right-32 md:top-[20%] bottom-[-10%] left-[70%]'
+            className='absolute md:right-32 md:top-[20%] bottom-[-10%] left-[70%] md:hidden block'
           >
             <CircularText
               text='HIRE ME • HIRE ME • HIRE ME •'
@@ -171,7 +171,7 @@ const HeroSection = () => {
               >
                 {row.map((item, i) =>
                   item.startsWith('+') ? (
-                    <>
+                    <div key={i}>
                       <motion.span
                         key='plus'
                         variants={fadeUp(2.9)}
@@ -186,7 +186,7 @@ const HeroSection = () => {
                       >
                         {item.replace('+', '')}
                       </motion.span>
-                    </>
+                    </div>
                   ) : (
                     <motion.span
                       key={i}
@@ -375,7 +375,7 @@ const HeroSection = () => {
               >
                 {row.map((item, i) =>
                   item.startsWith('+') ? (
-                    <>
+                    <div key={ i}>
                       <motion.span
                         key='plus'
                         variants={fadeUp(2.9)}
@@ -390,7 +390,7 @@ const HeroSection = () => {
                       >
                         {item.replace('+', '')}
                       </motion.span>
-                    </>
+                    </div>
                   ) : (
                     <motion.span
                       key={i}
