@@ -1,103 +1,125 @@
-import Image from "next/image";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+'use client'
+import HeroSection from '@/components/fragments/herosec'
+import { motion } from 'framer-motion'
+import { Code } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import React from 'react'
+import Marquee from 'react-fast-marquee'
+// import { useEffect, useRef, useState } from 'react'
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+// Variants biar rapi dan reusable
+const fadeUp: any = (delay = 0) => ({
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { delay, duration: 0.6, ease: 'easeOut' }
+  }
+})
+
+export default function Home () {
+  const items = ['Mobile Developer', 'Fullstack Developer', 'Website Developer', "Frontend Developer", "Technical Leader", "system Architecture"]
+const interleaved = items.flatMap((item, idx) =>
+  idx < items.length + 1
+    ? [
+        <span
+          key={`t-${idx}`}
+          className='text-white text-xl font-semibold tracking-wide'
+        >
+          {item}
+        </span>,
+        <Code
+          key={`i-${idx}`}
+          className='text-orange-500'
+          width={20}
+          height={20}
+          aria-hidden
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+      ]
+    : [
+        <span
+          key={`t-${idx}`}
+          className='text-white text-xl font-semibold tracking-wide'
+        >
+          {item}
+        </span>
+      ]
+)
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+  return (
+    <main className='w-full h-full flex flex-col'>
+      {/* 🔹 HEADER */}
+      <div className='fixed w-full h-20 flex justify-center items-center z-50'>
+        <motion.div
+          variants={fadeUp(0)}
+          initial='hidden'
+          animate='visible'
+          className='w-4/5 rounded-full h-full relative top-4 bg-white/40 backdrop-blur-md px-6 py-2 flex justify-between items-center gap-8'
+        >
+          {/* LOGO */}
+          <motion.div
+            variants={fadeUp(0.2)}
+            initial='hidden'
+            animate='visible'
+            className='w-1/4 flex items-end gap-1 pl-4'
           >
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+              src={'/logo.png'}
+              alt='logo'
+              width={300}
+              height={300}
+              className='w-12 h-12'
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </motion.div>
+
+          {/* NAVBAR */}
+          <nav className=' hidden w-2/4 h-full md:flex justify-center items-center gap-8 capitalize'>
+            {['Beranda', 'Tentang Saya', 'Skill', 'Proyek', 'Kontak'].map(
+              (item, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeUp(0.3 + i * 0.1)}
+                  initial='hidden'
+                  animate='visible'
+                >
+                  <Link href='/'>{item}</Link>
+                </motion.div>
+              )
+            )}
+          </nav>
+
+          {/* BUTTON */}
+          <motion.div
+            variants={fadeUp(0.9)}
+            initial='hidden'
+            animate='visible'
+            className='w-1/4 hidden h-full px-4 md:flex justify-end items-center'
           >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className='w-2/3 py-3 text-white cursor-pointer rounded-full bg-linear-to-r from-[#e83725] to-[#f9a825] bg-size-[200%_200%] bg-left transition-all hover:bg-position-[right_center]'
+            >
+              Download CV
+            </motion.button>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* 🔹 HERO SECTION */}
+      <HeroSection />
+    <section className='w-full h-24 bg-black flex justify-center items-center overflow-hidden'>
+  <Marquee gradient={false} speed={80} pauseOnHover={true} autoFill>
+    {/* Use padding for edge spacing so loop doesn't stack icons */}
+    <div className='flex items-center gap-14 px-12'>{interleaved}</div>
+  </Marquee>
+</section>
+
+
+
+      <section className='w-full h-screen bg-[#eae3d1]'></section>
+    </main>
+  )
 }
